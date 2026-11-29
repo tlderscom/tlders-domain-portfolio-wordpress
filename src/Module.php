@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\Portfolio;
 
+use TLDers\Core\Features;
 use TLDers\Core\Domain;
 use TLDers\Core\Fields;
 use TLDers\Core\Format;
@@ -23,7 +24,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -32,6 +33,24 @@ final class Module extends Base {
 
 	protected function menu_title(): string {
 		return __( 'Portfolio', 'tlders-domain-portfolio' );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'Domains with registrar, dates, name servers, costs, value and groups', 'tlders-domain-portfolio' ),
+			__( 'Auto-fill and weekly refresh from RDAP', 'tlders-domain-portfolio' ),
+			__( 'Renewal reminder emails and a dashboard widget', 'tlders-domain-portfolio' ),
+			__( 'Portfolio summary, bulk add, CSV import and export', 'tlders-domain-portfolio' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'portfolio.sync' => array( 'label' => __( 'Registrar sync', 'tlders-domain-portfolio' ), 'description' => __( 'Import domains, expiry dates and auto-renew from Namecheap, GoDaddy and Cloudflare, every day.', 'tlders-domain-portfolio' ) ),
+			'portfolio.alerts' => array( 'label' => __( 'Slack and webhook renewal alerts', 'tlders-domain-portfolio' ), 'description' => __( 'Renewal reminders also go to Slack, Discord or any webhook.', 'tlders-domain-portfolio' ) ),
+			'portfolio.pnl' => array( 'label' => __( 'Profit and loss report', 'tlders-domain-portfolio' ), 'description' => __( 'Purchases, renewals and sales per year with a chart, plus sale price and date fields.', 'tlders-domain-portfolio' ) ),
+			'portfolio.market' => array( 'label' => __( 'List for sale in one click', 'tlders-domain-portfolio' ), 'description' => __( 'Create a Domain Marketplace listing from a portfolio domain, with its price filled in.', 'tlders-domain-portfolio' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -271,6 +290,10 @@ final class Module extends Base {
 	public function send_reminders(): int {
 		$to  = (string) $this->setting( 'alert_email' );
 		$due = Portfolio::due_reminders( Portfolio::all( $this->currency(), true ), $this->parse_days( (string) $this->setting( 'reminder_days' ) ), (bool) $this->setting( 'include_auto_renew' ) );
+		if ( $due ) {
+			/** Renewal reminders are due today (TLDers Pro also posts them to a webhook). */
+			do_action( 'tlders_pf_reminders_due', $due, $this );
+		}
 		if ( ! $due || ! is_email( $to ) ) {
 			return 0;
 		}
@@ -327,6 +350,13 @@ final class Module extends Base {
 	/* ------------------------------------------------- Summary, import, export */
 
 	protected function render_settings_extra(): void {
+		/** TLDers Pro adds its tools for this plugin here. */
+		do_action( 'tlders_pf_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
+		}
 		$s = Portfolio::summary( Portfolio::all( $this->currency(), true ) );
 		$money = static fn( array $by ) => $by ? implode( ' + ', array_map( static fn( $c, $v ) => Format::price( $v, $c ), array_keys( $by ), $by ) ) : '—';
 

@@ -30,7 +30,8 @@ final class Portfolio {
 	}
 
 	public static function fields(): array {
-		return array(
+		/** Domain fields (TLDers Pro adds sale price and sale date for the profit and loss report). */
+		return (array) apply_filters( 'tlders_pf_fields', array(
 			'registrar'       => array( 'group' => 'reg', 'type' => 'string', 'label' => __( 'Registrar', 'tlders-domain-portfolio' ), 'public' => false ),
 			'registered'      => array( 'group' => 'reg', 'type' => 'date', 'label' => __( 'Registered on', 'tlders-domain-portfolio' ), 'public' => false ),
 			'expires'         => array( 'group' => 'reg', 'type' => 'date', 'label' => __( 'Expires on', 'tlders-domain-portfolio' ), 'public' => false ),
@@ -43,7 +44,7 @@ final class Portfolio {
 			'purchase_date'   => array( 'group' => 'money', 'type' => 'date', 'label' => __( 'Purchase date', 'tlders-domain-portfolio' ), 'public' => false ),
 			'estimated_value' => array( 'group' => 'money', 'type' => 'number', 'label' => __( 'Estimated value', 'tlders-domain-portfolio' ), 'public' => false ),
 			'notes'           => array( 'group' => 'money', 'type' => 'textarea', 'label' => __( 'Notes', 'tlders-domain-portfolio' ), 'public' => false ),
-		);
+		) );
 	}
 
 	/** @param int|WP_Post $post */
