@@ -24,7 +24,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {

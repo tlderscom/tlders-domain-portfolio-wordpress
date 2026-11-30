@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Domain Portfolio Manager
  * Plugin URI:        https://tlders.com/
  * Description:       Manage your domains: expiry dates from RDAP, renewal reminders, costs and value, CSV import/export and a dashboard widget.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core

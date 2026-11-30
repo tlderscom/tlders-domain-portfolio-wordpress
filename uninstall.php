@@ -18,6 +18,10 @@ foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE p
 	wp_delete_post( (int) $tlders_id, true );
 }
 delete_option( 'tlders_portfolio' );
-foreach ( get_terms( array( 'taxonomy' => 'tlders_domain_group', 'hide_empty' => false, 'fields' => 'ids' ) ) ?: array() as $tlders_t ) {
+// The taxonomy isn't registered while a plugin is being deleted, and WordPress won't list or delete its terms until it is.
+register_taxonomy( 'tlders_domain_group', array() );
+$tlders_terms = get_terms( array( 'taxonomy' => 'tlders_domain_group', 'hide_empty' => false, 'fields' => 'ids' ) );
+foreach ( is_array( $tlders_terms ) ? $tlders_terms : array() as $tlders_t ) {
 	wp_delete_term( (int) $tlders_t, 'tlders_domain_group' );
 }
+delete_option( 'tlders_domain_group' . '_children' );
