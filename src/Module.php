@@ -24,7 +24,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.0';
+		return '0.2.1';
 	}
 
 	public function description(): string {
@@ -383,9 +383,9 @@ final class Module extends Base {
 		printf(
 			'<form method="post" action="%s"><input type="hidden" name="action" value="tlders_pf_bulk_add">%s<p><textarea name="domains" rows="5" class="large-text code" placeholder="example.com&#10;another-domain.io"></textarea></p><p class="description">%s</p>%s</form>',
 			$post_url, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-			wp_nonce_field( 'tlders_pf_bulk_add', '_wpnonce', true, false ),
+			wp_nonce_field( 'tlders_pf_bulk_add', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
 			esc_html__( 'One domain per line. Registrar, dates and name servers are filled from RDAP (the first 10 now, the rest by the daily refresh).', 'tlders-domain-portfolio' ),
-			get_submit_button( __( 'Add domains', 'tlders-domain-portfolio' ), 'secondary', 'submit', false )
+			get_submit_button( __( 'Add domains', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
 		);
 
 		echo '<h2>' . esc_html__( 'Import / export (CSV)', 'tlders-domain-portfolio' ) . '</h2>';
@@ -397,8 +397,8 @@ final class Module extends Base {
 		printf(
 			'<form method="post" action="%s" enctype="multipart/form-data"><input type="hidden" name="action" value="tlders_pf_import">%s<input type="file" name="csv" accept=".csv,text/csv" required> %s<p class="description">%s</p></form>',
 			$post_url, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-			wp_nonce_field( 'tlders_pf_import', '_wpnonce', true, false ),
-			get_submit_button( __( 'Import CSV', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ),
+			wp_nonce_field( 'tlders_pf_import', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
+			get_submit_button( __( 'Import CSV', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
 			/* translators: %s column list */
 			esc_html( sprintf( __( 'First row must be a header. Recognised columns: %s. Existing domains are updated; empty cells are ignored.', 'tlders-domain-portfolio' ), implode( ', ', Portfolio::csv_columns() ) ) )
 		);

@@ -2,10 +2,10 @@
 Contributors: tlders
 Tags: domain portfolio, domain management, domain expiry, renewal reminder, domain investing
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ Deleting the plugin stops the daily jobs. Your domains and settings are kept unl
 Domain names in your portfolio are sent to the IANA RDAP bootstrap service (https://data.iana.org, privacy: https://www.iana.org/privacy-policy) and to the registries' RDAP servers to read their registration data. No other data is sent.
 
 == Changelog ==
+
+= 0.2.1 =
+* Tested with WordPress 7.1. Code fixes found by Plugin Check.
 
 = 0.2.0 =
 * Free vs Pro: Pro feature declarations and hooks for TLDers Pro.
