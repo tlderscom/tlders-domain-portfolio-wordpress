@@ -2,7 +2,7 @@
 
 Keep track of every domain you own, in WordPress: expiry dates pulled from the registries, renewal reminders by email, costs and value, CSV import/export, and a dashboard widget.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Features

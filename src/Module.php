@@ -24,7 +24,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.2';
+		return '0.2.3';
 	}
 
 	public function description(): string {
@@ -354,7 +354,7 @@ final class Module extends Base {
 		do_action( 'tlders_pf_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 		$s = Portfolio::summary( Portfolio::all( $this->currency(), true ) );
@@ -380,13 +380,13 @@ final class Module extends Base {
 
 		$post_url = esc_url( admin_url( 'admin-post.php' ) );
 		echo '<h2>' . esc_html__( 'Add domains', 'tlders-domain-portfolio' ) . '</h2>';
-		printf(
+		echo wp_kses( sprintf(
 			'<form method="post" action="%s"><input type="hidden" name="action" value="tlders_pf_bulk_add">%s<p><textarea name="domains" rows="5" class="large-text code" placeholder="example.com&#10;another-domain.io"></textarea></p><p class="description">%s</p>%s</form>',
-			$post_url, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-			wp_nonce_field( 'tlders_pf_bulk_add', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
+			$post_url,
+			wp_nonce_field( 'tlders_pf_bulk_add', '_wpnonce', true, false ),
 			esc_html__( 'One domain per line. Registrar, dates and name servers are filled from RDAP (the first 10 now, the rest by the daily refresh).', 'tlders-domain-portfolio' ),
-			get_submit_button( __( 'Add domains', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
-		);
+			get_submit_button( __( 'Add domains', 'tlders-domain-portfolio' ), 'secondary', 'submit', false )
+		), \TLDers\Core\Module::allowed_html() );
 
 		echo '<h2>' . esc_html__( 'Import / export (CSV)', 'tlders-domain-portfolio' ) . '</h2>';
 		printf(
@@ -394,14 +394,14 @@ final class Module extends Base {
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=tlders_pf_export' ), 'tlders_pf_export' ) ),
 			esc_html__( 'Download CSV', 'tlders-domain-portfolio' )
 		);
-		printf(
+		echo wp_kses( sprintf(
 			'<form method="post" action="%s" enctype="multipart/form-data"><input type="hidden" name="action" value="tlders_pf_import">%s<input type="file" name="csv" accept=".csv,text/csv" required> %s<p class="description">%s</p></form>',
-			$post_url, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-			wp_nonce_field( 'tlders_pf_import', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
-			get_submit_button( __( 'Import CSV', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
+			$post_url,
+			wp_nonce_field( 'tlders_pf_import', '_wpnonce', true, false ),
+			get_submit_button( __( 'Import CSV', 'tlders-domain-portfolio' ), 'secondary', 'submit', false ),
 			/* translators: %s column list */
 			esc_html( sprintf( __( 'First row must be a header. Recognised columns: %s. Existing domains are updated; empty cells are ignored.', 'tlders-domain-portfolio' ), implode( ', ', Portfolio::csv_columns() ) ) )
-		);
+		), \TLDers\Core\Module::allowed_html() );
 	}
 
 	private function back( array $args ): void {
